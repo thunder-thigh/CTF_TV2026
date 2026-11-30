@@ -4,6 +4,7 @@
 #include <string>
 #include <iostream>
 #include <ctime>
+#include "CTF_Server.h"
 
 //This file handles main server start/stop
 
@@ -15,7 +16,8 @@ extern void setup_team_details_delete_route(crow::SimpleApp& app, sqlite3* DB_wr
 extern sqlite3* loadDB_write();
 extern sqlite3* loadDB_read();
 extern int setup_db(sqlite3* DB_connection);
-std::unordered_map<std::string, std::time_t> ip_table;
+std::unordered_map<std::string, std::time_t> ip_table(EXPECTED_CLIENTS);
+//Doing this to prevent having to lock ip_table for read & insertions at the same time causing undefined behaviours.
 
 int main(){
     crow::SimpleApp app;
