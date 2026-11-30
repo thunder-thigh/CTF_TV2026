@@ -119,6 +119,7 @@ int register_team(sqlite3* DB_write_connection, std::string& team_name, std::str
 		nullptr					/* OUT: Pointer to unused portion of zSql */
 	)!=SQLITE_OK){
 		std::cerr<<"SQLITE ERROR: Preparation of SQL stmt failed: "<<sqlite3_errmsg(DB_write_connection)<<std::endl;
+		sqlite3_exec(DB_write_connection, "ROLLBACK;", 0, 0, 0);
 		sqlite3_finalize(PpStmt2);
 		return -1;
 	}

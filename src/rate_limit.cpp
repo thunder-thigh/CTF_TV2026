@@ -2,8 +2,9 @@
 #include <string>
 #include <unordered_map>
 #include <ctime>
+#include "CTF_Server.h"
 
-int rate_limit_interval=-1;		//Default = 1, Disable with -1 
+int rate_limit_interval=RATE_LIMIT_INTERVAL;		//Default = 1, Disable with -1 
 
 bool check_rate_limit(std::unordered_map<std::string, std::time_t>& ip_table, std::string IP){
 	try {
