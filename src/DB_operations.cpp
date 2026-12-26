@@ -6,9 +6,9 @@
 
 using namespace std;
 
-sqlite3* loadDB_write(){
+sqlite3* loadDB_write(char dbname[]){
 	sqlite3* db;
-	char dbname[] = "users.db";
+	//char dbname[] = "users.db";
 	int rc=sqlite3_open(dbname, &db);
 	if(rc){
 		fprintf(stderr, "Can't Open Database: %s\n", sqlite3_errmsg(db));
@@ -18,9 +18,9 @@ sqlite3* loadDB_write(){
 	}
 }
 
-sqlite3* loadDB_read(){
+sqlite3* loadDB_read(char dbname[]){
 	sqlite3* db;
-	char dbname[] = "users.db";
+	//char dbname[] = "users.db";
 	int rc=sqlite3_open_v2(dbname, &db, SQLITE_OPEN_READONLY, nullptr);
 	if(rc){
 		fprintf(stderr, "Can't Open Database: %s\n", sqlite3_errmsg(db));

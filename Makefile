@@ -23,6 +23,18 @@ SERVICE_OBJS := $(BLD_DIR)/register.o	\
 OBJS := $(SERVICE_OBJS)
 BIN := CTF_Server
 
+# -- Compile Time Variables --
+DB ?= hard
+ifeq ($(DB),mem)
+	DBNAME := :memory:
+else ifeq ($(DB),hard)
+	DBNAME := users.db
+else
+	$(error Invalid DB configuration, user DB=hard or DB=mem)
+endif
+IPR ?= 1
+CXXFLAGS += -DDBNAME=\"$(DBNAME)\" -DIPRATE=$(IPR)
+
 # -- Targets --
 .PHONY: all build run
 
@@ -32,7 +44,6 @@ $(BIN): $(OBJS)
 	$(CXX) $(CXXFLAGS) -o $@ $^ -l sqlite3 -lssl -lcrypto
 $(BLD_DIR)/%.o: $(SRC_DIR)/%.cpp | $(BLD_DIR)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
-
 $(BLD_DIR):
 	mkdir -p $(BLD_DIR)
 

@@ -13,16 +13,16 @@ extern void setup_password_update_route(crow::SimpleApp& app, sqlite3* DB_write_
 extern void setup_team_delete_route(crow::SimpleApp& app, sqlite3* DB_write_connection,  sqlite3* DB_read_connection, std::unordered_map<std::string, std::time_t>& ip_table);
 extern void setup_team_details_route(crow::SimpleApp& app, sqlite3* DB_write_connection,  sqlite3* DB_read_connection, std::unordered_map<std::string, std::time_t>& ip_table);
 extern void setup_team_details_delete_route(crow::SimpleApp& app, sqlite3* DB_write_connection, sqlite3* DB_read_connection, std::unordered_map<std::string, std::time_t>& ip_table);
-extern sqlite3* loadDB_write();
-extern sqlite3* loadDB_read();
+extern sqlite3* loadDB_write(char dbname[]);
+extern sqlite3* loadDB_read(char dbname[]);
 extern int setup_db(sqlite3* DB_connection);
 std::unordered_map<std::string, std::time_t> ip_table(EXPECTED_CLIENTS);
 //Doing this to prevent having to lock ip_table for read & insertions at the same time causing undefined behaviours.
 
 int main(){
     crow::SimpleApp app;
-    sqlite3* db_write_connection=loadDB_write();
-    sqlite3* db_read_connection=loadDB_read();
+    sqlite3* db_write_connection=loadDB_write(DBNAME);
+    sqlite3* db_read_connection=loadDB_read(DBNAME);
     setup_db(db_write_connection);
     //Register port.
     printf("\n");
